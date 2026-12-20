@@ -1,0 +1,6 @@
+.serena/
+__pycache__/
+*.py[cod]
+qa/
+.env
+.env.*
