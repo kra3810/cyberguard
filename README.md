@@ -5,7 +5,7 @@ Interactive mobile-first web prototype based on the supplied six-page mockup bri
 ## Run locally
 
 ```bash
-cd /home/jirayu/AI-Code-Workspace/project/cyberguard
+cd cyberguard
 python3 -m http.server 8080 --bind 127.0.0.1
 ```
 
@@ -23,6 +23,10 @@ Open http://localhost:8080 in your browser. Choose เริ่มต้นใ�
 ## Scope and safeguards
 
 This is a prototype, not a live cybersecurity service. The scanner uses local heuristic rules and reserved example-domain fixtures, does not visit URLs or query external reputation services, and cannot guarantee safety. All alert data are illustrative. Login/registration are simulated; plaintext passwords are not saved; demo registration stores a salted password digest. Activity is shared within the browser, not isolated by account. Evidence and preferences use unencrypted browser localStorage; use fictional information only. Share-to-app is a simulated flow (also supports incoming ?url= links); reporting and notification preferences do not send real reports or push notifications. Export produces a text summary; images are not embedded. Future-development features are not implemented.
+
+## Contextual navigation
+
+Page-specific header shortcuts provide quick access to scan history, notification settings, evidence actions, learning progress and the report checklist. Mobile headers remain visible while scrolling.
 
 ## QA
 

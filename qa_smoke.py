@@ -75,7 +75,7 @@ try:
     session('POST','/window/rect',{'width':390,'height':844})
     click('go:home');assert js("return getComputedStyle(document.querySelector('.bottomnav')).display")=='flex'
     for p in ['home','scan','evidence','learn','profile','alerts','report']:
-        if p=='report': click('go:home')
+        if p in ['report','alerts']: click('go:home')
         click('go:'+p)
         sizes=js("return [document.documentElement.scrollWidth,innerWidth]")
         assert sizes[0]<=sizes[1]+2,(p,sizes)
@@ -237,6 +237,25 @@ try:
     assert inner("return JSON.parse(w.localStorage.getItem('cyberguard-v1')).name==='QA updated'&&JSON.parse(w.localStorage.getItem('cyberguard-v1')).settings.tips")
     print('PASS: invalid URL/phone, account scan and typed evidence, mock report, image upload, timeline, export payload, checklist, profile and preferences.')
 
+    # Contextual header actions in a true mobile viewport.
+    inner("w.location.hash='alerts'");time.sleep(.2)
+    assert inner("return d.querySelector('.context-action').dataset.action")== 'header-section:notifications'
+    assert inner("return ![...d.querySelectorAll('.topbar [data-action]')].some(e=>['go:alerts','go:profile'].includes(e.dataset.action))")
+    inner_click('header-section:notifications')
+    assert inner("return w.location.hash==='#profile'&&d.activeElement.id==='notifications'")
+    inner_click('back');assert inner("return w.location.hash==='#alerts'")
+    for route,action,target in [('scan','header-section:scan-history','scan-history'),('learn','header-section:learning-progress','learning-progress'),('report','header-section:report-checklist','report-checklist'),('evidence','new-evidence','')]:
+        inner("w.location.hash=arguments[0]",route);time.sleep(.15)
+        assert inner("return d.querySelector('.context-action').dataset.action")==action
+        inner_click(action)
+        assert inner("return "+("d.activeElement.id===arguments[0]" if target else "w.location.hash==='#add'"),target)
+    for width in [320,410,768]:
+        js("document.getElementById('qa-frame').style.width=arguments[0]+'px'",width)
+        inner("w.location.hash='alerts'");time.sleep(.15)
+        assert inner("let t=d.querySelector('.topbar');return w.getComputedStyle(t).position==='sticky'&&d.documentElement.scrollWidth<=w.innerWidth+2")
+        inner("w.scrollTo(0,200)")
+        assert inner("return d.querySelector('.topbar').getBoundingClientRect().top>=-1")
+    print('PASS: contextual header actions, settings focus, back navigation, sticky header and layout at 320/410/768.')
     print('Viewport:',js('return [innerWidth,innerHeight]'))
 finally:
     if sid:
