@@ -70,13 +70,21 @@ try:
     # registration toggles can begin from either previous auth mode
     if 'สร้างบัญชีทดลอง' in text():back_to('auth');check('ยินดีต้อนรับ')
     back_to('onboard');check('เรียนรู้');click('go:auth');click('demo')
+    click('go:tracking');check('PARCEL INTELLIGENCE');check('บริษัทขนส่ง');screenshot('tracking-desktop-final.png')
+    click('tracking-sample');check('กำลังนำส่ง');check('ประวัติการค้นหา');screenshot('tracking-sample-before.png')
+    setval('tracking-number','NOT-A-REAL-TRACKING-NUMBER');submit('tracking-form');check('ไม่พบในข้อมูลตัวอย่าง')
+    click('back');check('หน้าหลัก')
+    print('PASS: tracking layout, sample shipment, tracking history and not-found state.')
     print('PASS: history-aware back, scan result restoration, report-to-case, onboarding and auth.')
     # Firefox headless has a minimum outer width; emulate mobile by using a narrower viewport if necessary.
     session('POST','/window/rect',{'width':390,'height':844})
     click('go:home');assert js("return getComputedStyle(document.querySelector('.bottomnav')).display")=='flex'
-    for p in ['home','scan','evidence','learn','profile','alerts','report']:
+    click('go:tracking');screenshot('tracking-mobile-final.png');click('tracking-sample');check('รายละเอียดการจัดส่ง');check('กลับไปประวัติ');js("document.getElementById('tracking-result').scrollIntoView({behavior:'instant',block:'start'})");time.sleep(.15);screenshot('tracking-mobile-result-detail-final.png');click('tracking-close-result');assert js("return !document.getElementById('tracking-result')");click('tracking-history:0');check('รายละเอียดการจัดส่ง');click('tracking-close-result');click('go:home')
+    session('POST','/window/rect',{'width':410,'height':780});click('go:tracking');screenshot('tracking-mobile-410-final.png');assert js("return document.documentElement.scrollWidth<=innerWidth+2")
+    for p in ['home','scan','evidence','learn','profile','alerts','report','tracking']:
         if p in ['report','alerts']: click('go:home')
-        click('go:'+p)
+        if p=='tracking': js("location.hash='#tracking'")
+        else: click('go:'+p)
         sizes=js("return [document.documentElement.scrollWidth,innerWidth]")
         assert sizes[0]<=sizes[1]+2,(p,sizes)
     click('go:home');screenshot('mobile-home.png');click('go:scan');click('example:2');screenshot('mobile-result.png')
@@ -86,7 +94,7 @@ try:
     time.sleep(.5)
     for width in [320,390,397]:
         js("document.getElementById('qa-frame').style.width=arguments[0]+'px'",width)
-        for route in ['home','scan','evidence','learn','profile','alerts','report','add']:
+        for route in ['home','scan','evidence','learn','profile','alerts','report','add','tracking']:
             js("document.getElementById('qa-frame').contentWindow.location.hash=arguments[0]",route)
             time.sleep(.08)
             sizes=js("let w=document.getElementById('qa-frame').contentWindow;return [w.document.documentElement.scrollWidth,w.innerWidth]")
@@ -197,8 +205,8 @@ try:
     screenshot('mobile-397x689-full.png')
     from PIL import Image
     img=Image.open(ROOT/'qa'/'mobile-397x689-full.png');img.crop((0,0,397,689)).save(ROOT/'qa'/'mobile-397x689.png')
-    print('PASS: 320px, 390px and 397px layout overflow checks (8 routes + high-risk result).')
-    print('PASS: onboarding, mock auth, 3 risk levels, scan→save→case→report, alerts search, learning, quiz, simulator, profile, persistence, mobile nav/overflow.')
+    print('PASS: 320px, 390px and 397px layout overflow checks (9 routes + high-risk result and tracking).')
+    print('PASS: onboarding, mock auth, 3 risk levels, scan→save→case→report, alerts search, learning, quiz, simulator, profile, parcel tracking, persistence, mobile nav/overflow.')
 
     # Additional acceptance tests: account input, image evidence, report checklist,
     # export payload, profile settings and invalid URL.
