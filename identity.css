@@ -27,7 +27,7 @@ body{background:var(--surface)}
 .home-status .section-head{margin:0 0 5px;gap:6px}.home-status .section-head h2{font-size:18px}.status-caption{font-size:12px;line-height:1.5;margin:0 0 15px;color:#64758b}
 .home-metrics{gap:8px}.home-metrics button{background:#f5f8fd;border:1px solid #e0e9f5;border-radius:11px;display:flex;flex-direction:column;gap:3px;min-height:90px;padding:11px 9px;position:relative;align-items:flex-start}.home-metrics button:first-child{background:#ecf3ff;border-color:#d4e4fa}.home-metrics button span{font-size:11px;gap:4px;color:#3f5b7b}.home-metrics button span .icon{color:#3671bd}.home-metrics button:nth-child(2) span .icon{color:#b87933}.home-metrics b{font-size:26px;margin:2px 0 0;font-weight:800;line-height:1.15}.home-metrics small{margin:0;font-size:11px;color:#667991}
 .quick-section{grid-area:quick;background:white;border:1px solid #e0e7ef;border-radius:15px;padding:14px 19px;box-shadow:0 2px 9px #1c355508}
-.quick-grid{gap:10px;grid-template-columns:repeat(4,minmax(0,1fr))}
+.quick-grid{gap:10px;grid-template-columns:repeat(5,minmax(0,1fr))}
 .quick-action{display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:11px;padding:6px 10px;font-size:14px;color:#254265;text-align:left;border-radius:10px;min-width:0}
 .quick-action:not(:last-child){border-right:1px solid #e6ebf3;border-radius:0}
 .quick-action .tileicon,.quick-action:nth-child(n) .tileicon{width:43px;height:43px;background:#e7effd;color:#2f65b4;border-radius:12px;flex:none}
