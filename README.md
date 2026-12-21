@@ -18,11 +18,12 @@ Open http://localhost:8080 in your browser. Choose เริ่มต้นใ�
 3. Open the case, view its timeline, export its summary, or use Smart Report Assistant to select evidence and generate a downloadable text summary.
 4. Open the alert feed and filter/search the sample scam categories. Each of the six categories opens a matching prevention lesson (nine lessons in total).
 5. Complete a lesson, answer three quiz questions, and try the scam simulator.
-6. Change your mock profile and notification preferences.
+6. Open Package Tracking from the home shortcuts, desktop workspace menu, or Scan page. The tracking number THX-2026-012345 loads a clearly labelled sample shipment timeline; other numbers return a not-found message.
+7. Change your mock profile and notification preferences.
 
 ## Scope and safeguards
 
-This is a prototype, not a live cybersecurity service. The scanner uses local heuristic rules and reserved example-domain fixtures, does not visit URLs or query external reputation services, and cannot guarantee safety. All alert data are illustrative. Login/registration are simulated; plaintext passwords are not saved; demo registration stores a salted password digest. Activity is shared within the browser, not isolated by account. Evidence and preferences use unencrypted browser localStorage; use fictional information only. Share-to-app is a simulated flow (also supports incoming ?url= links); reporting and notification preferences do not send real reports or push notifications. Export produces a text summary; images are not embedded. Future-development features are not implemented.
+This is a prototype, not a live cybersecurity service. The scanner uses local heuristic rules and reserved example-domain fixtures, does not visit URLs or query external reputation services, and cannot guarantee safety. All alert data are illustrative. Login/registration are simulated; plaintext passwords are not saved; demo registration stores a salted password digest. Activity is shared within the browser, not isolated by account. Evidence and preferences use unencrypted browser localStorage; use fictional information only. Share-to-app is a simulated flow (also supports incoming ?url= links); reporting and notification preferences do not send real reports or push notifications. Export produces a text summary; images are not embedded. Package tracking is a UI prototype with one fixed sample shipment; it does not call AfterShip or carrier APIs and must not be treated as live delivery information. Live tracking requires a provider API and server-side credentials. Future-development features are not implemented.
 
 ## Contextual navigation
 
@@ -47,7 +48,7 @@ The browser smoke test uses Firefox and geckodriver (available on the developmen
 - qa_smoke.py — browser smoke test
 - qa/ — browser screenshots
 
-- identity.css / consumer.css — v4/v5 brand and responsive dashboard composition; independent swipeable education banner and custom SVG artwork.
+- identity.css / consumer.css — v4/v5 brand and responsive dashboard composition; independent swipeable education banner and custom SVG artwork.\n- tracking.css — responsive package-tracking page with accessible form controls, shipment timeline and mobile layout.
 
 ## Mock access (v8)
 Login with demo@example.com / 123456 or use the example-fill button. Login validates the form; registration requires matching passwords and creates a browser-local mock account with salted SHA-256 digest. Guest mode remains optional. This is not real security or account isolation: all prototype activity is shared within the browser, and fictional inputs only should be used. Works over localhost or HTTPS; no real authentication service.
