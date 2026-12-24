@@ -116,3 +116,7 @@
 @media(max-width:360px){.home-mast{padding-left:12px;padding-right:12px}.home-body{padding:0 12px}.home-scan-copy{max-width:84%}.home-scan h2{font-size:18px}.home-scan .shield-art{opacity:.55}.quick-action{font-size:10px}.home-metrics button span{font-size:10px}.home-metrics button span .icon{width:12px;height:12px}}
 
 @media(max-width:820px){.home-scan .btn.primary{min-height:44px}.home-shell .topbar .iconbtn,.home-shell .topbar .avatar{width:40px;height:40px}.home-shell .topbar .iconbtn{position:relative}.home-shell .topbar .iconbtn:after,.home-shell .topbar .avatar:after{content:"";position:absolute;inset:-2px}.quick-action{min-height:64px}}
+
+/* Keep the TRACE app mark perfectly square on the home header. */
+.home-shell .topbar .mark{width:32px;height:32px;aspect-ratio:1/1;flex:0 0 32px;overflow:hidden}
+.home-shell .topbar .mark img{display:block;width:100%;height:100%;aspect-ratio:1/1;object-fit:contain}
