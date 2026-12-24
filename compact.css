@@ -120,3 +120,8 @@
 /* Keep the TRACE app mark perfectly square on the home header. */
 .home-shell .topbar .mark{width:32px;height:32px;aspect-ratio:1/1;flex:0 0 32px;overflow:hidden}
 .home-shell .topbar .mark img{display:block;width:100%;height:100%;aspect-ratio:1/1;object-fit:contain}
+
+
+/* Keep the TRACE app mark perfectly square in the sidebar. */
+.sidebar .brand .mark{width:44px;height:44px;min-width:44px;min-height:44px;aspect-ratio:1/1;flex:0 0 44px;overflow:hidden}
+.sidebar .brand .mark img{display:block;width:100%;height:100%;aspect-ratio:1/1;object-fit:contain}
