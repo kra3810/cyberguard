@@ -125,3 +125,7 @@
 /* Keep the TRACE app mark perfectly square in the sidebar. */
 .sidebar .brand .mark{width:44px;height:44px;min-width:44px;min-height:44px;aspect-ratio:1/1;flex:0 0 44px;overflow:hidden}
 .sidebar .brand .mark img{display:block;width:100%;height:100%;aspect-ratio:1/1;object-fit:contain}
+
+/* Prevent the sidebar brand mark from shrinking under flex layout. */
+.sidebar .brand > .mark{display:grid!important;box-sizing:border-box!important;width:44px!important;min-width:44px!important;max-width:44px!important;height:44px!important;min-height:44px!important;max-height:44px!important;flex:0 0 44px!important;aspect-ratio:1/1!important;}
+.sidebar .brand > .mark img{width:100%!important;height:100%!important;max-width:none!important;object-fit:contain!important;}
